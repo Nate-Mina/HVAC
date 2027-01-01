@@ -31,13 +31,13 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm i bun && bun ci && bun run build
           else
-            npm install
+            npm i bun && bun i &&bun run build
           fi
 
       - name: Typecheck
-        run: npm run lint
+        run: bun run lint
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -50,7 +50,7 @@ jobs:
             echo "::error::Missing required repository secret VITE_ACCESS_PASSWORD_HASH."
             exit 1
           fi
-          npm run build -- --base="./"
+          bun run build -- --base="./"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
